@@ -63,7 +63,7 @@ function material(d,off){
 const dec=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer)};
 // the oak doors and their handles become two moving doors, and the dark panel that stood in for the inside goes away
 const pickTris=(d,keep)=>{const P=dec(d.pos,Float32Array),I=dec(d.idx,Uint32Array),o=[];for(let k=0;k<I.length;k+=3){const c=[0,1,2].map(a=>(P[I[k]*3+a]+P[I[k+1]*3+a]+P[I[k+2]*3+a])/3);if(keep(c))o.push(I[k],I[k+1],I[k+2])}return new Uint32Array(o)};
-const doorParts=[[],[]];
+const doorParts=[[],[]],fillers=[];
 const only={A:[],B:[]},ceilMats=[],cableMats=[],swaps=[]; // swaps: what changes when the lamps go off
 for(const[i,d]of model.entries()){
   const g=new THREE.BufferGeometry();
@@ -73,6 +73,7 @@ for(const[i,d]of model.entries()){
   g.setIndex(new THREE.BufferAttribute(dec(d.idx,Uint32Array),1));
   if(d.mat==='dark')g.setIndex(new THREE.BufferAttribute(pickTris(d,c=>c[0]>.6),1));
   if(d.mat==='dooroak'||d.mat==='nickel'){for(const s of[0,1])doorParts[s].push({d,on:g.attributes.color.array,off:dec(offLight[i],Float32Array),pos:g.attributes.position.array,nor:dec(d.nor,Int16Array),uv:g.attributes.uv,idx:pickTris(d,c=>(c[1]>.665)===!!s)});continue}
+  if(d.obj==='fine'&&d.mat==='trim')fillers.push(g.attributes.position);
   const m=new THREE.Mesh(g,material(d));m.userData.lamp=/^lamp/.test(d.obj);const dark=offLight[i]&&new THREE.BufferAttribute(dec(offLight[i],Float32Array),3);
   if(d.col){const lit=g.attributes.color;swaps.push(on=>g.setAttribute('color',on?lit:dark))}
   else if(dark){const lit=m.material,off=material(d,true);g.setAttribute('color',dark);swaps.push(on=>m.material=on?lit:off)}
@@ -121,34 +122,45 @@ function lookOut(on){const n=view.size,rt=new THREE.WebGLRenderTarget(n,n,{type:
 for(const on of[false,true]){setLight(on);only.B.forEach(m=>m.visible=false);lookOut(on)}
 const worker=new Worker('garderobelys.js'),wait=new Map();worker.onmessage=e=>{wait.get(e.data.id)(e.data.o);wait.delete(e.data.id)};let job=0,cur=null;const built=new Map();
 const plan=await (await fetch('innredning.json')).json();
-function build(cfg){if(built.has(cfg.id))return built.get(cfg.id);const p=(async()=>{
-  const L=layout(cfg),B=L.B,n0=B.owner.length,oak={r:OAKAVG.r,g:OAKAVG.g,b:OAKAVG.b};
+// the base under the cabinets. The doors reach from the floor to the cabinet top, but stop 2 cm below the picture rail (250.6 cm);
+// a cabinet that ends higher continues behind the white filler. The baked model was made with a 236.4 cm door top.
+const LIST=250.6,opt={ramme:Math.min(30,Math.max(0,plan.ramme??0)),bunn:!!plan.bunn},doorTop=()=>Math.min(opt.ramme+236.4,LIST-2);
+const flat0=fillers.map(a=>new Float32Array(a.array));
+function fit(){const t=doorTop(),k=(LIST-t-.3)/(LIST-236.7);doors.forEach(d=>d.g.scale.z=t/236.4);
+  fillers.forEach((a,i)=>{const o=flat0[i];for(let j=0;j<o.length;j+=3){const z=o[j+2]*100;if(o[j]>.57&&o[j]<.605&&o[j+1]>.039&&o[j+1]<1.291&&z>236.6&&z<LIST+.02)a.array[j+2]=(LIST-(LIST-z)*k)/100}a.needsUpdate=true});dirty=true}
+function build(cfg){const key=[cfg.id,opt.ramme,opt.bunn].join();if(built.has(key))return built.get(key);const top=doorTop(),p=(async()=>{
+  const L=layout(cfg,{...opt}),B=L.B,n0=B.owner.length,oak={r:OAKAVG.r,g:OAKAVG.g,b:OAKAVG.b},white={r:.8,g:.79,b:.77};
   // the doors in their open position take part in the light too
-  const at=[];for(const d of doors)for(const q of d.sets){at.push([q,B.owner.length]);const s=d.s?1:-1;for(let k=0;k<q.p.length;k+=3){const x=q.p[k]*100,y=q.p[k+1]*100,nx=q.n[k]*q.k,ny=q.n[k+1]*q.k;B.vert([58-s*y,PIV[d.s][1]*100+s*x,q.p[k+2]*100],[-s*ny,s*nx,q.n[k+2]*q.k],{r:1,g:1,b:1})}}
-  const boxes=B.boxes.map(b=>({lo:b.lo,hi:b.hi,c:{r:b.c.r,g:b.c.g,b:b.c.b}})).concat([{lo:[58,2,.6],hi:[120.4,3.9,236.4],c:oak},{lo:[58,129.1,.6],hi:[120.4,131,236.4],c:oak}]);
+  const at=[];for(const d of doors)for(const q of d.sets){at.push([q,B.owner.length]);const s=d.s?1:-1;for(let k=0;k<q.p.length;k+=3){const x=q.p[k]*100,y=q.p[k+1]*100,nx=q.n[k]*q.k,ny=q.n[k+1]*q.k;B.vert([58-s*y,PIV[d.s][1]*100+s*x,q.p[k+2]*top/2.364],[-s*ny,s*nx,q.n[k+2]*q.k],{r:1,g:1,b:1})}}
+  const boxes=B.boxes.map(b=>({lo:b.lo,hi:b.hi,c:{r:b.c.r,g:b.c.g,b:b.c.b}})).concat([{lo:[58,2,.6],hi:[120.4,3.9,top],c:oak},{lo:[58,129.1,.6],hi:[120.4,131,top],c:oak},{lo:[58.2,0,top+.3],hi:[60,133,273],c:white},{lo:[58.2,0,0],hi:[60,3.9,top],c:white},{lo:[58.2,129.1,0],hi:[60,133,top],c:white}]);
   const id=++job,o=await new Promise(ok=>{wait.set(id,ok);worker.postMessage({id,B:{p:new Float32Array(B.p),n:new Float32Array(B.n),owner:new Int16Array(B.owner),i:new Uint32Array(B.i),boxes},leds:L.leds,env:view})});
   const g=new THREE.BufferGeometry(),f=(a,k)=>new THREE.BufferAttribute(new Float32Array(a.slice(0,n0*k)),k),pos=f(B.p,3);for(let k=0;k<pos.array.length;k++)pos.array[k]/=100;
   g.setAttribute('position',pos);g.setAttribute('normal',f(B.n,3));g.setAttribute('uv',f(B.uv,2));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(n0*3),3));g.setIndex(B.i);g.addGroup(0,L.split,0);g.addGroup(L.split,B.i.length-L.split,1);
   const mesh=new THREE.Mesh(g,[material({mat:'interior',col:true}),material({mat:'floor',col:true})]);mesh.frustumCulled=false;
   const holes=new THREE.InstancedMesh(new THREE.CircleGeometry(.0024,10),new THREE.MeshBasicMaterial(),L.holes.length),M=new THREE.Matrix4();L.holes.forEach(([x,y,z,s],i)=>{M.makeRotationX(s>0?-Math.PI/2:Math.PI/2).setPosition(x/100,y/100,z/100);holes.setMatrixAt(i,M)});holes.frustumCulled=false;
   const led=new THREE.Group(),lm=new THREE.MeshBasicMaterial();for(const l of L.leds){const b=new THREE.Mesh(new THREE.BoxGeometry(.016,(l.y1-l.y0)/100,.009),lm);b.position.set(l.x/100,(l.y0+l.y1)/200,l.z/100);led.add(b)}
-  const grp=new THREE.Group();grp.add(mesh,holes,led);return{cfg,info:L.info,grp,g,n0,alb:B.c,o,at,holes,lm}})();built.set(cfg.id,p);return p}
+  const grp=new THREE.Group();grp.add(mesh,holes,led);return{cfg,info:L.info,grp,g,n0,alb:B.c,o,at,holes,lm}})();built.set(key,p);return p}
 recolour=()=>{const w=lit?1.25:.34,s=lit?'on':'off';
   if(cur){const a=cur.g.attributes.color,E=cur.o[s],D=cur.o.led;for(let k=0;k<cur.n0*3;k++)a.array[k]=cur.alb[k]*(E[k]+w*D[k]);a.needsUpdate=true;const l=lit?.16:.03;cur.holes.material.color.setRGB(l,l*.95,l*.88);cur.lm.color.setRGB(...(lit?[2.4,2.1,1.7]:[.9,.78,.62]))}
   for(const d of doors)for(const q of d.sets){const a=q.q.attributes.color,c=q[s],hit=cur&&cur.at.find(v=>v[0]===q);for(let k=0;k<a.array.length;k++){let o=c[k];if(hit){const j=hit[1]*3+k,v=k-k%3,out=q.n[v]*q.k>.5?.3:1;o=(cur.o[s][j]+w*cur.o.led[j])*out}a.array[k]=c[k]+(o-c[k])*d.t}a.needsUpdate=true}};
 setLight(true);
 const swing=d=>{const e=d.t*d.t*(3-2*d.t);d.g.rotation.z=(d.s?1:-1)*OPEN*e;inside.visible=doors.some(q=>q.t>0)};
 const cm=v=>Math.round(v);
-async function furnish(id){const cfg=plan.varianter.find(v=>v.id===id)||plan.varianter[0];document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===cfg.id));
-  $('winfo').textContent='Beregner lyset i skapet';const c=await build(cfg);mats.forEach(m=>{m.envMap=env[lit]});cur=c;inside.clear();inside.add(c.grp);recolour();const i=c.info;
-  $('winfo').textContent=`${cfg.designkode?'IKEA '+cfg.designkode+'. ':''}Fri høyde fra gulvet til nederste skuff: ${i.map(q=>cm(q.fri)).join(' og ')} cm. Plass til klær under stangen: ${i.map(q=>cm(q.heng)).join(' og ')} cm.`;dirty=true;return c}
+let chosen=plan.aktiv;
+async function furnish(id=chosen){chosen=id;const cfg=plan.varianter.find(v=>v.id===id)||plan.varianter[0];document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===cfg.id));
+  $('winfo').textContent='Beregner lyset i skapet';const want=[opt.ramme,opt.bunn].join(),c=await build(cfg);if(want!==[opt.ramme,opt.bunn].join()||chosen!==id)return;mats.forEach(m=>{m.envMap=env[lit]});cur=c;inside.clear();inside.add(c.grp);recolour();const i=c.info;
+  const topp=opt.ramme+236.4,over=topp-LIST;
+  $('winfo').textContent=`${cfg.designkode?'IKEA '+cfg.designkode+'. ':''}Plass til sko: ${i[0]&&i.every(q=>cm(q.fri)===cm(i[0].fri))?cm(i[0].fri):i.map(q=>cm(q.fri)).join(' og ')} cm høyde. Plass til klær under stangen: ${i.map(q=>cm(q.heng)).join(' og ')} cm. Toppen av skapet er ${cm(topp)} cm over gulvet, `+(over>0?`${cm(over)} cm over underkanten av taklisten, så den skjules bak den hvite foringen.`:`${cm(-over)} cm under taklisten.`);dirty=true;return c}
 $('wrow').insertAdjacentHTML('beforeend','<button id="wd" aria-pressed="false">Åpne dørene</button>');
-for(const q of plan.varianter){const b=document.createElement('button');b.dataset.w=q.id;b.textContent=q.navn;$('wrow').append(b)}
+if(plan.varianter.length>1)for(const q of plan.varianter){const b=document.createElement('button');b.dataset.w=q.id;b.textContent=q.navn;$('wrow').append(b)}
+$('wrow').insertAdjacentHTML('beforeend',`<button id="wb" aria-pressed="${opt.bunn}">Bunn i skapet</button>`);
+$('rh').value=opt.ramme;$('ro').textContent=opt.ramme+' cm';
+$('rh').oninput=e=>{opt.ramme=+e.target.value;$('ro').textContent=opt.ramme+' cm';fit()};$('rh').onchange=()=>furnish();
 let ready=null;
-async function door(which,open){await ready;for(const s of which)doors[s].to=open??(doors[s].to?0:1);const any=doors.some(d=>d.to);$('wd').setAttribute('aria-pressed',any);$('wd').textContent=any?'Lukk dørene':'Åpne dørene';dirty=true}
+async function door(which,open){grip.classList.add('used');await ready;for(const s of which)doors[s].to=open??(doors[s].to?0:1);const any=doors.some(d=>d.to);$('wd').setAttribute('aria-pressed',any);$('wd').textContent=any?'Lukk dørene':'Åpne dørene';dirty=true}
 
 // ---- state
-const V={foto:{n:'Fotografiets ståsted',x:434.9,y:71.1,z:160,az:180.9,el:-3},dor:{n:'Inngangsdøren',x:100,y:26,z:162,az:20,el:32},under:{n:'Under lampe 1',x:128,y:66.5,z:160,az:0,el:38},foran:{n:'Foran garderoben',x:212,y:66.5,z:150,az:180,el:-9,zoom:1.3},gard:{n:'Fra garderoben',x:78,y:66.5,z:160,az:0,el:14},mellom:{n:'Mellom lampene',x:225,y:40,z:160,az:168,el:34},opp:{n:'Rett opp',x:230,y:66.5,z:90,az:180,el:88},bryter:{n:'Lysbryteren',x:214,y:88,z:162,az:261,el:0}};
+const V={foto:{n:'Fotografiets ståsted',x:434.9,y:71.1,z:160,az:180.9,el:-3},dor:{n:'Inngangsdøren',x:100,y:26,z:162,az:20,el:32},under:{n:'Under lampe 1',x:128,y:66.5,z:160,az:0,el:38},foran:{n:'Foran garderoben',x:218,y:66.5,z:150,az:180,el:-8,zoom:1.2},gard:{n:'Fra garderoben',x:78,y:66.5,z:160,az:0,el:14},mellom:{n:'Mellom lampene',x:225,y:40,z:160,az:168,el:34},opp:{n:'Rett opp',x:230,y:66.5,z:90,az:180,el:88},bryter:{n:'Lysbryteren',x:214,y:88,z:162,az:261,el:0}};
 let S={...V.foto},mode='B',cut=.44,zoom=1,dirty=true,anim=null;
 $('views').insertAdjacentHTML('beforeend',Object.entries(V).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join(''));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -170,10 +182,13 @@ const setZoom=z=>{zoom=Math.min(5,Math.max(.85,z));dirty=true};$('zi').onclick=(
 // the switch itself is a real button laid over the model, so it works with touch and keyboard too
 const knob=$('sw');let expo=1,expoTo=1;const DARK=meta.dark;
 knob.onclick=()=>{setLight(!lit);knob.setAttribute('aria-pressed',lit);knob.classList.add('used');expoTo=lit?1:DARK;if(calm)expo=expoTo;dirty=true};
+const grip=$('dk');grip.onclick=()=>{grip.classList.add('used');door([0,1],true)};
 const pt=new THREE.Vector3();
-function placeKnob(w,h){pt.set(2,.045,1.6425).applyMatrix4(cam.matrixWorldInverse);const d=-pt.z;if(d<.05){knob.hidden=true;return}
-  const px=h/2/Math.tan(rad(cam.fov/2)),x=w/2+pt.x/d*px,y=h/2-pt.y/d*px,s=Math.max(44,.16/d*px);
-  knob.hidden=x<0||x>w||y<0||y>h;knob.style.cssText=`left:${x}px;top:${y}px;width:${s}px;height:${s}px`}
+function ring(el,x3,y3,z3,size,on,w,h){pt.set(x3,y3,z3).applyMatrix4(cam.matrixWorldInverse);const d=-pt.z;if(!on||d<.05){el.hidden=true;return}
+  const px=h/2/Math.tan(rad(cam.fov/2)),x=w/2+pt.x/d*px,y=h/2-pt.y/d*px,s=Math.max(44,size/d*px);
+  el.hidden=x<0||x>w||y<0||y>h;el.style.cssText=`left:${x}px;top:${y}px;width:${s}px;height:${s}px`}
+// one ring on the light switch, one on the wardrobe handles while the doors are closed
+function placeKnob(w,h){ring(knob,2,.045,1.6425,.16,true,w,h);ring(grip,.63,.665,1.03*doors[0].g.scale.z,.2,doors.every(d=>!d.to),w,h)}
 
 // look around, pinch to zoom
 const pts=new Map();let pd=0;
@@ -207,7 +222,8 @@ function frame(n){
     else{use(mode);renderer.render(scene,cam)}}
   requestAnimationFrame(frame)}
 $('wrow').onclick=async e=>{const b=e.target;if(b.id==='wd'){const o=!doors.some(d=>d.to);if(o&&(Math.cos(rad(S.az))>-.5||S.x>330))go('foran');door([0,1],o)}
+  else if(b.id==='wb'){opt.bunn=!opt.bunn;b.setAttribute('aria-pressed',opt.bunn);furnish()}
   else if(b.dataset?.w){await furnish(b.dataset.w);if(!doors.some(d=>d.to)){go('foran');door([0,1],true)}}};
-ready=furnish(plan.aktiv);
+fit();ready=furnish();
 clampS();S={...V.foto};ui();sync();$('msg').remove();requestAnimationFrame(frame);
 

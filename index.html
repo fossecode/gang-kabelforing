@@ -36,9 +36,10 @@ button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#f
 #split::after{content:"";position:absolute;left:7px;bottom:22%;width:30px;height:30px;border-radius:50%;background:#671d21;border:2px solid #fff}
 .tag{position:absolute;bottom:14px;background:#671d21;color:#fff;padding:3px 12px;border-radius:3px;pointer-events:none}
 #ta{left:14px}#tb{right:14px}
-#sw{position:absolute;transform:translate(-50%,-50%);min-height:0;padding:0;border:0;border-radius:50%;background:none!important}
-#sw::after{content:"";position:absolute;inset:3px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px #671d21;animation:sw 2.4s ease-in-out infinite}
-#sw.used::after{animation:none;opacity:0}#sw:hover::after,#sw:focus-visible::after{animation:none;opacity:1}
+.ring[hidden]{display:none}
+.ring{position:absolute;transform:translate(-50%,-50%);min-height:0;padding:0;border:0;border-radius:50%;background:none!important}
+.ring::after{content:"";position:absolute;inset:3px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px #671d21;animation:sw 2.4s ease-in-out infinite}
+.ring.used::after{animation:none;opacity:0}.ring:hover::after,.ring:focus-visible::after{animation:none;opacity:1}
 @keyframes sw{50%{opacity:.25}}
 #zoom{position:absolute;right:14px;top:14px;display:grid;gap:6px}
 #zoom button{width:44px;padding:0;background:#fffd;color:#241c1b;border:0;font-size:22px}
@@ -54,7 +55,8 @@ input[type=range]{width:100%;accent-color:#671d21;height:30px}
 <section aria-label="Interaktiv modell">
 <div id="stage"><canvas id="cv" tabindex="0" aria-label="3D-modell av gangen. Dra for å se deg rundt, bruk piltaster eller WASD for å gå."></canvas>
 <button id="split" role="slider" aria-label="Skille mellom A og B" aria-valuemin="5" aria-valuemax="95" aria-valuenow="44"></button>
-<button id="sw" aria-label="Lysbryter for lampene" aria-pressed="true" title="Lysbryter" hidden></button>
+<button id="sw" class="ring" aria-label="Lysbryter for lampene" aria-pressed="true" title="Lysbryter" hidden></button>
+<button id="dk" class="ring" aria-label="Åpne garderoben" title="Åpne garderoben" hidden></button>
 <span class="tag" id="ta">A</span><span class="tag" id="tb">B</span>
 <div id="zoom"><button id="zi" aria-label="Zoom inn">+</button><button id="zo" aria-label="Zoom ut">−</button></div>
 <div id="msg"><span id="mt">Laster modellen</span><progress id="pg" max="1" value="0"></progress></div></div>
@@ -62,6 +64,7 @@ input[type=range]{width:100%;accent-color:#671d21;height:30px}
 <div>
 <div class="row" id="alt"><b>Kabelføring</b><button data-a="B" aria-pressed="true">Alternativ B</button><button data-a="A" aria-pressed="false">Alternativ A</button><button data-a="split" aria-pressed="false">Delt bilde</button><button id="mark" aria-pressed="false">Marker kabelen</button></div>
 <div class="row" id="wrow"><b>Garderobe</b></div>
+<label class="r" for="rh">Ramme under <input id="rh" type="range" min="0" max="30" value="20"><output id="ro">20 cm</output></label>
 <p class="hint" id="winfo" style="margin-bottom:12px"></p>
 <div class="row" id="views"><b>Stå her</b></div>
 <label class="r" for="eye">Øyehøyde <input id="eye" type="range" min="90" max="200" value="160"><output id="eo">160 cm</output></label>
@@ -135,8 +138,8 @@ dialog button{border-color:#7a6f6b}
 </ul></div>
 </div></section>
 <section class="foot"><div class="w two">
-<p><b>Fra oppmåling og fotografi:</b> rommål, åpninger, lampeplassering og høyde, og 17 cm fra taket ned til taklisten. Kameraet er regnet ut fra bildet, og derfra er døromrammingene og strømuttaket (ca. 204 cm fra nordveggen) målt. Regn med noen centimeters avvik. Flismønsteret er hentet fra gulvet i bildet, og eiken i garderobedørene fra et bilde av kjøkkenfrontene. Innredningen følger IKEAs monteringsoversikt, men uten bunn i skapet. Tregulvet er Dinesen Douglas på 25 cm på tvers av gangen, med en planke på 35 cm i åpningen mot stua. Åretegningen er laget etter en prøve.</p>
-<p><b>Antatt:</b> Ø8 mm kabel, takkopp på Ø13 cm, håndtak på garderoben, bunnrammen på 4,5 cm, plasseringen av LED-listene, klær og sko, taklist også på sørveggen og forenklede naborom uten møbler. Lampeprofilen er tegnet etter produktbilde og oppgitte mål, 25 cm bred og 32,8 cm høy. Bildene viser kveldslys med lampene på, ikke dagslys, og et helt jevnt tak. Med lampene av i modellen kommer lyset bare fra naborommene, og visningen lysnes slik øyet venner seg til mørket. Kontrasttallene er målt i renderingene og gjelder bare der. Vidvinkelen strekker lampene mot bildekanten, slik mobilkameraet også gjør.</p>
+<p><b>Fra oppmåling og fotografi:</b> rommål, åpninger, lampeplassering og høyde, og 17 cm fra taket ned til taklisten. Kameraet er regnet ut fra bildet, og derfra er døromrammingene og strømuttaket (ca. 204 cm fra nordveggen) målt. Regn med noen centimeters avvik. Flismønsteret er hentet fra gulvet i bildet, og eiken i garderobedørene fra et bilde av kjøkkenfrontene. Innredningen følger IKEAs monteringsoversikt, og skapet står på en ramme. Tregulvet er Dinesen Douglas på 25 cm på tvers av gangen, med en planke på 35 cm i åpningen mot stua. Åretegningen er laget etter en prøve.</p>
+<p><b>Antatt:</b> Ø8 mm kabel, takkopp på Ø13 cm, håndtak på garderoben, utforming av rammen under skapet, plasseringen av LED-listene, klær og sko, taklist også på sørveggen og forenklede naborom uten møbler. Lampeprofilen er tegnet etter produktbilde og oppgitte mål, 25 cm bred og 32,8 cm høy. Bildene viser kveldslys med lampene på, ikke dagslys, og et helt jevnt tak. Med lampene av i modellen kommer lyset bare fra naborommene, og visningen lysnes slik øyet venner seg til mørket. Kontrasttallene er målt i renderingene og gjelder bare der. Vidvinkelen strekker lampene mot bildekanten, slik mobilkameraet også gjør.</p>
 </div></section>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>

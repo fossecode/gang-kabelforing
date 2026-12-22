@@ -66,16 +66,17 @@ function shoe(B,x,y,col,sole,boot){           // toe points out of the wardrobe
 const SHOES=[[0xe9e6df,0xf4f2ee,0],[0x7a5236,0x3a2a1e,1],[0x3d5478,0xefece6,0],[0x86917c,0xe2ddd2,0]];
 
 // ---------- one complete layout
-export function layout(cfg){
-  seed=7;const B=new Build(),leds=[],holes=[],info=[],bays=[];
+// opt.ramme: height of the joiner's base under the cabinets, opt.bunn: keep IKEA's bottom panel or leave it out
+export function layout(cfg,opt){
+  const H=opt.ramme,hole=n=>H+8+3.2*n,TOP=H+HEIGHT;
+  seed=7;const B=new Build(),leds=[],holes=[],info=[];
   let y=Y0;cfg.seksjoner.forEach((sec,si)=>{
     const w=sec.bredde,a=y+T,b=y+w-T,last=si===cfg.seksjoner.length-1;
-    // carcass: sides to the floor, top and back, but no bottom panel
-    B.box(2,DEPTH,y,a,0,HEIGHT,WHITE,'XY');B.box(2,DEPTH,b,y+w,0,HEIGHT,WHITE,'Xy');B.box(2,DEPTH,a,b,HEIGHT-T,HEIGHT,WHITE,'Xz');B.box(1,2.4,a,b,0,HEIGHT,WHITE,'X');
+    B.box(2,DEPTH,y,a,H,TOP,WHITE,'XYz');B.box(2,DEPTH,b,y+w,H,TOP,WHITE,'Xyz');B.box(2,DEPTH,a,b,TOP-T,TOP,WHITE,'Xz');B.box(1,2.4,a,b,H,TOP,WHITE,'X');
+    if(opt.bunn){B.box(2.4,57,a,b,H+6.4,H+8.2,WHITE,'XzZ');B.box(54,55.6,a,b,H,H+6.4,WHITE,'xXz')}
     for(let n=1;n<=70;n++)for(const x of[8,52])holes.push([x,a+.02,hole(n),1],[x,b-.02,hole(n),-1]);
-    // the joiner's frame that replaces the bottom: 4.5 cm high, against the sides and back and across the front
-    const fr=srgb(0xe6e3dc),t=2.2,h=4.5;B.box(2.4,56,a,a+t,0,h,fr,'XYZ');B.box(2.4,56,b-t,b,0,h,fr,'XyZ');B.box(2.4,2.4+t,a+t,b-t,0,h,fr,'XZ');B.box(56-t,56,a+t,b-t,0,h,fr,'xXZ');
-    bays.push([a,b]);
+    // the joiner's base: uprights under the cabinet sides and a back board, open in front so that shoes slide in on the floor
+    if(H>0){const fr=srgb(0xe9e6df);B.box(2,DEPTH,y,y+T,0,H,fr,'XY');B.box(2,DEPTH,y+w-T,y+w,0,H,fr,'Xy');B.box(1,3,y+T,y+w-T,0,H,fr,'X')}
     let low=1e9,rod=0,below=0;
     const parts=[...sec.deler].sort((p,q)=>q.hull-p.hull);
     for(const p of parts){const z=hole(p.hull);
@@ -90,11 +91,12 @@ export function layout(cfg){
         for(const s of[a,b-1.1])B.box(10,55.4,s,s+1.1,z0+1,z0+2.6,srgb(0x9a9a98),'XyYzZ',20,false)}
       if(p.type==='led'){leds.push({x:53.5,y0:(a+b)/2-(w-4)/2,y1:(a+b)/2+(w-4)/2,z:z-.9});}
     }
-    (sec.gulv||[]).forEach((k,i)=>{const n=sec.gulv.length,c=a+(b-a)*(i+.5)/n;if(k==='sko'){const m=(si+i)%4;[[-13,0],[8,1]].forEach(([d,q])=>{const S=SHOES[(m*2+q)%4];shoe(B,25,c+d-4.4,...S);shoe(B,26,c+d+4.4,...S)})}});
-    info.push({bredde:w,fri:low===1e9?HEIGHT-T:low,heng:rod?rod-below:0});y+=w});
+    const free=opt.bunn?H:low===1e9?TOP-T:low;   // boots need 25 cm, low shoes 11
+    if(free>11)(sec.gulv||[]).forEach((k,i)=>{const n=sec.gulv.length,c=a+(b-a)*(i+.5)/n;if(k==='sko'){const m=(si+i)%4;[[-13,0],[8,1]].forEach(([d,q])=>{const S=[...SHOES[(m*2+q)%4]];if(free<25.5)S[2]=0;shoe(B,25,c+d-4.4,...S);shoe(B,26,c+d+4.4,...S)})}});
+    info.push({bredde:w,fri:free,heng:rod?rod-below:0});y+=w});
   // the tiled floor carries on into the wardrobe, drawn last so that it can have its own material
   const split=B.i.length,fl=B.boxes.push({lo:[2,Y0,-5],hi:[60,Y0+125,0],c:{r:.2,g:.18,b:.17}})-1,uv=p=>[(p[0]+12)/432,(p[1]+15)/168];
-  for(const[a,b]of bays)B.patch([2.4,a,.02],[55.6,0,0],[0,b-a,0],srgb(0xffffff),fl,4.5,uv);B.patch([58,Y0,.02],[2,0,0],[0,125,0],srgb(0xffffff),fl,4.5,uv);
+  B.patch([2.4,Y0,.02],[55.6,0,0],[0,125,0],srgb(0xffffff),fl,4.5,uv);B.patch([58,Y0,.02],[2,0,0],[0,125,0],srgb(0xffffff),fl,4.5,uv);
   return{B,leds,holes,info,split}}
 
 export {Y0,DEPTH,HEIGHT,T,hole,OAKAVG};
