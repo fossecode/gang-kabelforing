@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kabelføring i gangen</title>
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="Interaktiv 3D-modell og nøytral sammenligning av to måter å føre synlig hvit kabel til to VL45 Radiohus-pendler i en gang fra 1927. Man går rundt i gangen, skrur lampene av og på med lysbryteren ved døren, bytter mellom alternativ A og B eller drar et skille mellom dem, og sammenligner fire renderinger parvis. Mørkerød topp, hvit bakgrunn, plantegning som kart.">
+<meta name="claude:search" content="Interaktiv 3D-modell av en gang fra 1927 med to VL45 Radiohus-pendler og garderobe med eikedører. Man går rundt i gangen, skrur lyset av og på, åpner garderoben, bytter innredning og sammenligner to måter å føre synlig hvit kabel på. Modellen fyller toppen, med plantegning som kart, fire renderinger og en faktatabell under.">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#191514);--ink:light-dark(#241c1b,#f1ebe6);--mut:light-dark(#6a5f5c,#b3a7a1);--red:#671d21;--line:light-dark(#d9d2cd,#433a37);--soft:light-dark(#eceae4,#262120);--acc:light-dark(#671d21,#e79a8f)}
@@ -18,23 +18,13 @@ h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px}
 p{margin:.6em 0;max-width:66ch}
 button{font:inherit;font-size:16px;color:inherit;background:none;border:1px solid var(--line);border-radius:3px;min-height:44px;padding:6px 14px;cursor:pointer}
 button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 :focus-visible{outline:3px solid #b98a3c;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<style>
-header{background:var(--red);color:#fff;padding:26px 0 24px}
-header .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px 48px;align-items:end}
-h1{font-size:clamp(32px,4.6vw,52px);line-height:1.03}
-header p{margin:0;font-size:18px;color:#f6e4e0}
-@media(max-width:760px){header .w{grid-template-columns:minmax(0,1fr)}}
-</style>
-<header><div class="w">
-<h1>To måter å føre kabelen på</h1>
-<p>To VL45 Radiohus Ø25 i gangen, med synlig hvit kabel. I A går to strekk ut fra taklisten. I B går én linje langs midtaksen, fra garderoben. Gå rundt i modellen, eller dra skillet for å sammenligne.</p>
-</div></header>
-
+<h1 class="sr">Gangen i 3D, med kabelføring og garderobe</h1>
 <style>
 #stage{position:relative;background:#cfc8bf;height:min(74vh,820px);min-height:430px;overflow:hidden;touch-action:none}
 #stage canvas{display:block;width:100%;height:100%;cursor:grab;outline-offset:-4px}
@@ -57,7 +47,7 @@ header p{margin:0;font-size:18px;color:#f6e4e0}
 .row b{flex-basis:100%;font-weight:500}
 label.r{display:grid;grid-template-columns:auto minmax(0,1fr) 4.2em;gap:12px;align-items:center;min-height:44px;max-width:480px}
 input[type=range]{width:100%;accent-color:#671d21;height:30px}
-#map{width:100%;display:block;touch-action:none;cursor:pointer}
+#map{width:100%;max-width:460px;display:block;touch-action:none;cursor:pointer}
 .hint{font-size:15px;color:var(--mut);margin:.2em 0}
 @media(max-width:820px){.bar{grid-template-columns:minmax(0,1fr)}#stage{height:62vh}}
 </style>
@@ -70,13 +60,15 @@ input[type=range]{width:100%;accent-color:#671d21;height:30px}
 <div id="msg"><span id="mt">Laster modellen</span><progress id="pg" max="1" value="0"></progress></div></div>
 <div class="w bar">
 <div>
-<div class="row" id="alt"><b>Kabelføring</b><button data-a="split" aria-pressed="true">Delt bilde</button><button data-a="A" aria-pressed="false">Alternativ A</button><button data-a="B" aria-pressed="false">Alternativ B</button><button id="mark" aria-pressed="false">Marker kabelen</button></div>
+<div class="row" id="alt"><b>Kabelføring</b><button data-a="B" aria-pressed="true">Alternativ B</button><button data-a="A" aria-pressed="false">Alternativ A</button><button data-a="split" aria-pressed="false">Delt bilde</button><button id="mark" aria-pressed="false">Marker kabelen</button></div>
+<div class="row" id="wrow"><b>Garderobe</b></div>
+<p class="hint" id="winfo" style="margin-bottom:12px"></p>
 <div class="row" id="views"><b>Stå her</b></div>
 <label class="r" for="eye">Øyehøyde <input id="eye" type="range" min="90" max="200" value="160"><output id="eo">160 cm</output></label>
 </div>
 <div>
 <svg id="map" viewBox="-14 -30 460 190" role="img" aria-label="Plantegning. Klikk eller dra for å flytte deg i gangen."></svg>
-<p class="hint">Dra i bildet for å se deg rundt. Klikk i planen, eller bruk WASD og piltaster, for å flytte deg. Trykk på lysbryteren ved inngangsdøren for å skru lampene av og på.</p>
+<p class="hint">Dra i bildet for å se deg rundt. Klikk i planen, eller bruk WASD og piltaster, for å flytte deg. Trykk på lysbryteren ved inngangsdøren for å skru lampene av og på, og på garderobedørene for å åpne dem.</p>
 </div></div></section>
 
 <style>
@@ -143,8 +135,8 @@ dialog button{border-color:#7a6f6b}
 </ul></div>
 </div></section>
 <section class="foot"><div class="w two">
-<p><b>Fra oppmåling og fotografi:</b> rommål, åpninger, lampeplassering og høyde. Kameraet er regnet ut fra bildet, og derfra er taklisten (ca. 249 til 254 cm over gulvet), buen i himlingen (ca. 19 cm), døromrammingene og strømuttaket (ca. 204 cm fra nordveggen) målt. Regn med noen centimeters avvik. Flismønsteret er hentet fra gulvet i bildet.</p>
-<p><b>Antatt:</b> Ø8 mm kabel, takkopp på Ø13 cm, utforming av garderoben, taklist også på sørveggen og forenklede naborom uten møbler. Lampeprofilen er tegnet etter produktbilde og oppgitte mål, 25 cm bred og 32,8 cm høy. Bildene viser kveldslys med lampene på, ikke dagslys, og et helt jevnt tak. Med lampene av i modellen kommer lyset bare fra naborommene, og visningen lysnes slik øyet venner seg til mørket. Kontrasttallene er målt i renderingene og gjelder bare der. Vidvinkelen strekker lampene mot bildekanten, slik mobilkameraet også gjør.</p>
+<p><b>Fra oppmåling og fotografi:</b> rommål, åpninger, lampeplassering og høyde, og 17 cm fra taket ned til taklisten. Kameraet er regnet ut fra bildet, og derfra er døromrammingene og strømuttaket (ca. 204 cm fra nordveggen) målt. Regn med noen centimeters avvik. Flismønsteret er hentet fra gulvet i bildet, og eiken i garderobedørene fra et bilde av kjøkkenfrontene. Innredningen følger IKEAs monteringsoversikt, men uten bunn i skapet. Tregulvet er Dinesen Douglas på 25 cm på tvers av gangen, med en planke på 35 cm i åpningen mot stua. Åretegningen er laget etter en prøve.</p>
+<p><b>Antatt:</b> Ø8 mm kabel, takkopp på Ø13 cm, håndtak på garderoben, bunnrammen på 4,5 cm, plasseringen av LED-listene, klær og sko, taklist også på sørveggen og forenklede naborom uten møbler. Lampeprofilen er tegnet etter produktbilde og oppgitte mål, 25 cm bred og 32,8 cm høy. Bildene viser kveldslys med lampene på, ikke dagslys, og et helt jevnt tak. Med lampene av i modellen kommer lyset bare fra naborommene, og visningen lysnes slik øyet venner seg til mørket. Kontrasttallene er målt i renderingene og gjelder bare der. Vidvinkelen strekker lampene mot bildekanten, slik mobilkameraet også gjør.</p>
 </div></section>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
@@ -153,12 +145,12 @@ dialog button{border-color:#7a6f6b}
 const $=i=>document.getElementById(i);
 const C=[
 ["Vei til lampene","Langs taklisten på dørveggen, med ett strekk på tvers ut til hver lampe.","Langs taklisten til garderoben, ut midt over fronten og videre i rett linje til begge lampene."],
-["Synlig kabel","Ca. 77 cm per strekk over himling og tak, til sammen ca. 154 cm. I tillegg ca. 170 cm langs taklisten.","Ca. 236 cm i taket, utenom takkoppene. I tillegg ca. 144 cm langs taklisten."],
+["Synlig kabel","Ca. 76 cm per strekk over himling og tak, til sammen ca. 152 cm. I tillegg ca. 170 cm langs taklisten.","Ca. 236 cm i taket, utenom takkoppene. I tillegg ca. 144 cm langs taklisten."],
 ["Plassering i rommet","Kommer inn fra den ene langveggen og ligger på tvers av gangen.","Følger midtaksen og ligger på langs av gangen."],
 ["Buet himling","Krysser buen to steder og følger kurven.","Krysser ikke buen."],
 ["Avhengighet av garderoben","Ingen.","Kabelen går via garderoben, som må gå helt til taket."],
 ["Sett fra fotografiets ståsted","To strekk til venstre for lampene. Det nærmeste er rundt 30 % mørkere enn taket.","Linjen forkortes av perspektivet og er delvis skjult av lampene. Skiller seg ca. 3 % fra taket."],
-["Sett fra inngangsdøren","Første strekk går over hodet, det andre lenger inne. Begge er 20 til 25 % mørkere enn taket.","Linjen går over hodet og videre innover gangen. Ca. 20 % mørkere enn taket nær garderoben, ca. 10 % mellom lampene."],
+["Sett fra inngangsdøren","Første strekk går over hodet, det andre lenger inne. De er ca. 27 og 19 % mørkere enn taket.","Linjen går over hodet og videre innover gangen. Ca. 24 % mørkere enn taket nær garderoben, ca. 13 % mellom lampene."],
 ["Lys fra lampene","Hvert strekk peker mot sin egen lampe. Den andre lampen treffer på tvers og gir rundt 1 % av lyset der.","Kabelen peker mot begge lampene og blir jevnt belyst på begge sider. Dagslys fra siderommene er ikke vist, men vil treffe den på tvers."]];
 $('crit').innerHTML='<p class="h"></p><p class="h">Alternativ A</p><p class="h">Alternativ B</p>'+C.map(c=>`<h3>${c[0]}</h3><p><i>A: </i>${c[1]}</p><p><i>B: </i>${c[2]}</p>`).join('');
 $('nums').innerHTML=[["85, 170, 85 cm","fra garderobefront til lampe 1, mellom lampene og fra lampe 2 til veggen"],["225 cm","fra gulv til underkant av lampene"],["15 cm","ledning mellom tak og messingstang"],["ca. 20 cm","klaring mellom dørblad og lampe 1"]].map(n=>`<div><b>${n[0]}</b><span>${n[1]}</span></div>`).join('');

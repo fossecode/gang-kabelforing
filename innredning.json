@@ -1,0 +1,60 @@
+{
+  "om": "Innredningen i garderoben. Bytt ut deler ved å endre hullnummer, som i IKEAs monteringsoversikt. Hull 1 sitter 11,2 cm over gulvet, og det er 3,2 cm mellom hullene. Typer: hylle, stang, skuff, led. Ting: tøy, bokser, sko, hatt.",
+  "aktiv": "ikea",
+  "varianter": [
+    {
+      "id": "ikea",
+      "navn": "IKEA-forslaget",
+      "designkode": "34T4R9G",
+      "seksjoner": [
+        { "bredde": 50, "deler": [
+          { "type": "hylle", "hull": 61, "ting": ["tøy"] },
+          { "type": "led", "hull": 61 },
+          { "type": "stang", "hull": 60, "plagg": ["lyseblå", "mørkegrå", "sennep"] },
+          { "type": "hylle", "hull": 26, "ting": ["bokser"] },
+          { "type": "skuff", "hull": 21 },
+          { "type": "skuff", "hull": 15 },
+          { "type": "skuff", "hull": 9 },
+          { "type": "skuff", "hull": 3 }
+        ] },
+        { "bredde": 75, "deler": [
+          { "type": "hylle", "hull": 61, "ting": ["tøy", "tøy"] },
+          { "type": "led", "hull": 61 },
+          { "type": "stang", "hull": 60, "plagg": ["svart", "grågrønn", "mørkeblå", "lyseblå", "kamel"] },
+          { "type": "hylle", "hull": 31, "ting": ["hatt"] },
+          { "type": "skuff", "hull": 26 },
+          { "type": "skuff", "hull": 20 },
+          { "type": "skuff", "hull": 14 },
+          { "type": "skuff", "hull": 8 },
+          { "type": "skuff", "hull": 2 }
+        ] }
+      ]
+    },
+    {
+      "id": "sko",
+      "navn": "Med plass til sko",
+      "designkode": "34T4R9G uten de to nederste skuffene",
+      "seksjoner": [
+        { "bredde": 50, "gulv": ["sko"], "deler": [
+          { "type": "hylle", "hull": 61, "ting": ["tøy"] },
+          { "type": "led", "hull": 61 },
+          { "type": "stang", "hull": 60, "plagg": ["lyseblå", "mørkegrå", "sennep"] },
+          { "type": "hylle", "hull": 26, "ting": ["bokser"] },
+          { "type": "skuff", "hull": 21 },
+          { "type": "skuff", "hull": 15 },
+          { "type": "skuff", "hull": 9 }
+        ] },
+        { "bredde": 75, "gulv": ["sko", "sko"], "deler": [
+          { "type": "hylle", "hull": 61, "ting": ["tøy", "tøy"] },
+          { "type": "led", "hull": 61 },
+          { "type": "stang", "hull": 60, "plagg": ["svart", "grågrønn", "mørkeblå", "lyseblå", "kamel"] },
+          { "type": "hylle", "hull": 31, "ting": ["hatt"] },
+          { "type": "skuff", "hull": 26 },
+          { "type": "skuff", "hull": 20 },
+          { "type": "skuff", "hull": 14 },
+          { "type": "skuff", "hull": 8 }
+        ] }
+      ]
+    }
+  ]
+}
