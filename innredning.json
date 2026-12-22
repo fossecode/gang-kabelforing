@@ -6,8 +6,7 @@
   "varianter": [
     {
       "id": "ikea",
-      "navn": "IKEA-forslaget",
-      "designkode": "34T4R9G",
+      "navn": "IKEA-skissen 22. desember",
       "seksjoner": [
         {
           "bredde": 50,
@@ -15,11 +14,11 @@
             { "type": "hylle", "hull": 61, "ting": [ "tøy" ] },
             { "type": "led", "hull": 61 },
             { "type": "stang", "hull": 60, "plagg": [ "lyseblå", "mørkegrå", "sennep" ] },
-            { "type": "hylle", "hull": 26, "ting": [ "bokser" ] },
-            { "type": "skuff", "hull": 21 },
-            { "type": "skuff", "hull": 15 },
-            { "type": "skuff", "hull": 9 },
-            { "type": "skuff", "hull": 3 }
+            { "type": "hylle", "hull": 25, "ting": [ "tøy" ] },
+            { "type": "skuff", "hull": 20 },
+            { "type": "skuff", "hull": 14 },
+            { "type": "skuff", "hull": 8 },
+            { "type": "skuff", "hull": 2 }
           ],
           "gulv": [
             "sko"

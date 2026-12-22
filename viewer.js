@@ -157,7 +157,7 @@ $('wrow').insertAdjacentHTML('beforeend',`<button id="wb" aria-pressed="${opt.bu
 $('rh').value=opt.ramme;$('ro').textContent=opt.ramme+' cm';
 $('rh').oninput=e=>{opt.ramme=+e.target.value;$('ro').textContent=opt.ramme+' cm';fit()};$('rh').onchange=()=>furnish();
 let ready=null;
-async function door(which,open){grip.classList.add('used');await ready;for(const s of which)doors[s].to=open??(doors[s].to?0:1);const any=doors.some(d=>d.to);$('wd').setAttribute('aria-pressed',any);$('wd').textContent=any?'Lukk dørene':'Åpne dørene';dirty=true}
+async function door(which,open){await ready;for(const s of which)doors[s].to=open??(doors[s].to?0:1);const any=doors.some(d=>d.to);$('wd').setAttribute('aria-pressed',any);$('wd').textContent=any?'Lukk dørene':'Åpne dørene';dirty=true}
 
 // ---- state
 const V={foto:{n:'Fotografiets ståsted',x:434.9,y:71.1,z:160,az:180.9,el:-3},dor:{n:'Inngangsdøren',x:100,y:26,z:162,az:20,el:32},under:{n:'Under lampe 1',x:128,y:66.5,z:160,az:0,el:38},foran:{n:'Foran garderoben',x:218,y:66.5,z:150,az:180,el:-8,zoom:1.2},gard:{n:'Fra garderoben',x:78,y:66.5,z:160,az:0,el:14},mellom:{n:'Mellom lampene',x:225,y:40,z:160,az:168,el:34},opp:{n:'Rett opp',x:230,y:66.5,z:90,az:180,el:88},bryter:{n:'Lysbryteren',x:214,y:88,z:162,az:261,el:0}};
@@ -182,13 +182,11 @@ const setZoom=z=>{zoom=Math.min(5,Math.max(.85,z));dirty=true};$('zi').onclick=(
 // the switch itself is a real button laid over the model, so it works with touch and keyboard too
 const knob=$('sw');let expo=1,expoTo=1;const DARK=meta.dark;
 knob.onclick=()=>{setLight(!lit);knob.setAttribute('aria-pressed',lit);knob.classList.add('used');expoTo=lit?1:DARK;if(calm)expo=expoTo;dirty=true};
-const grip=$('dk');grip.onclick=()=>{grip.classList.add('used');door([0,1],true)};
 const pt=new THREE.Vector3();
-function ring(el,x3,y3,z3,size,on,w,h){pt.set(x3,y3,z3).applyMatrix4(cam.matrixWorldInverse);const d=-pt.z;if(!on||d<.05){el.hidden=true;return}
+function ring(el,x3,y3,z3,size,w,h){pt.set(x3,y3,z3).applyMatrix4(cam.matrixWorldInverse);const d=-pt.z;if(d<.05){el.hidden=true;return}
   const px=h/2/Math.tan(rad(cam.fov/2)),x=w/2+pt.x/d*px,y=h/2-pt.y/d*px,s=Math.max(44,size/d*px);
   el.hidden=x<0||x>w||y<0||y>h;el.style.cssText=`left:${x}px;top:${y}px;width:${s}px;height:${s}px`}
-// one ring on the light switch, one on the wardrobe handles while the doors are closed
-function placeKnob(w,h){ring(knob,2,.045,1.6425,.16,true,w,h);ring(grip,.63,.665,1.03*doors[0].g.scale.z,.2,doors.every(d=>!d.to),w,h)}
+function placeKnob(w,h){ring(knob,2,.045,1.6425,.16,w,h)}
 
 // look around, pinch to zoom
 const pts=new Map();let pd=0;
