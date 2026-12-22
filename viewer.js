@@ -78,7 +78,7 @@ use('B');only.B.forEach(m=>m.visible=false);
  mats.forEach(m=>{m.envMap=env;m.needsUpdate=true})}
 
 // ---- state
-const V={foto:{n:'Bildets ståsted',x:434.9,y:71.1,z:160,az:180.9,el:-3},dor:{n:'Inngangsdøren',x:100,y:26,z:162,az:20,el:32},under:{n:'Under lampe 1',x:128,y:66.5,z:160,az:0,el:38},gard:{n:'Garderoben',x:78,y:66.5,z:160,az:0,el:14},mellom:{n:'Mellom lampene',x:225,y:40,z:160,az:168,el:34},opp:{n:'Rett opp',x:230,y:66.5,z:90,az:180,el:88}};
+const V={foto:{n:'Fotografiets ståsted',x:434.9,y:71.1,z:160,az:180.9,el:-3},dor:{n:'Inngangsdøren',x:100,y:26,z:162,az:20,el:32},under:{n:'Under lampe 1',x:128,y:66.5,z:160,az:0,el:38},gard:{n:'Garderoben',x:78,y:66.5,z:160,az:0,el:14},mellom:{n:'Mellom lampene',x:225,y:40,z:160,az:168,el:34},opp:{n:'Rett opp',x:230,y:66.5,z:90,az:180,el:88}};
 let S={...V.foto},mode='split',cut=.44,zoom=1,dirty=true,anim=null;
 $('views').insertAdjacentHTML('beforeend',Object.entries(V).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join(''));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;

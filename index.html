@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kabelføring i gangen</title>
-<meta name="claude:search" content="Interaktiv 3D-modell og estetisk vurdering av to måter å føre synlig hvit kabel til to VL45 Radiohus-pendler i en gang fra 1927. Man går rundt i gangen, bytter mellom alternativ A og B eller drar et skille mellom dem, og sammenligner fire renderinger parvis. Mørkerød topp, hvit bakgrunn, plantegning som kart.">
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Interaktiv 3D-modell og nøytral sammenligning av to måter å føre synlig hvit kabel til to VL45 Radiohus-pendler i en gang fra 1927. Man går rundt i gangen, bytter mellom alternativ A og B eller drar et skille mellom dem, og sammenligner fire renderinger parvis. Mørkerød topp, hvit bakgrunn, plantegning som kart.">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#191514);--ink:light-dark(#241c1b,#f1ebe6);--mut:light-dark(#6a5f5c,#b3a7a1);--red:#671d21;--line:light-dark(#d9d2cd,#433a37);--soft:light-dark(#eceae4,#262120);--acc:light-dark(#671d21,#e79a8f)}
@@ -30,8 +31,8 @@ header p{margin:0;font-size:18px;color:#f6e4e0}
 @media(max-width:760px){header .w{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header><div class="w">
-<h1>Velg alternativ B: én linje langs midtaksen</h1>
-<p>Kabelføring til to VL45 Radiohus Ø25 i gangen. Gå rundt i modellen, bytt mellom A og B, eller dra skillet i bildet for å sammenligne dem fra nøyaktig samme sted.</p>
+<h1>To måter å føre kabelen på</h1>
+<p>To VL45 Radiohus Ø25 i gangen, med synlig hvit kabel. I A går to strekk ut fra taklisten. I B går én linje langs midtaksen, fra garderoben. Gå rundt i modellen, eller dra skillet for å sammenligne.</p>
 </div></header>
 
 <style>
@@ -101,17 +102,16 @@ dialog button{border-color:#7a6f6b}
 .crit{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);gap:0 32px;margin-top:22px}
 .crit>*{border-top:1px solid var(--line);padding-block:14px;margin:0}
 .crit .h{border:0;font-weight:500;padding-block:0 8px}
-.crit .win{color:var(--acc);font-weight:500;display:block;font-size:16px}
 .crit i{display:none}
 @media(max-width:760px){.crit{grid-template-columns:minmax(0,1fr)}.crit .h{display:none}.crit p{border:0;padding-block:0 12px}.crit h3{padding-bottom:6px}.crit i{display:inline;font-style:normal;font-weight:500}}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:28px}
-.nums b{display:block;font-size:clamp(30px,4.4vw,46px);font-weight:500;line-height:1.05;color:var(--acc)}
+.nums b{display:block;font-size:clamp(24px,3vw,36px);font-weight:500;line-height:1.05;color:var(--acc)}
 .nums span{font-size:16px;color:var(--mut)}
 @media(max-width:760px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="ass"><div class="w">
-<h2>B er roligst fordi gangen allerede har en midtakse</h2>
-<p>Langvegger, himling, garderobe og lamper er speilet om den samme linjen. B legger kabelen på den. A kommer inn fra bare den ene siden.</p>
+<h2>Alternativene side om side</h2>
+<p>Lampene henger likt i begge. Bare kabelen er forskjellig.</p>
 <div class="crit" id="crit"></div>
 <div class="nums" id="nums"></div>
 </div></section>
@@ -124,27 +124,21 @@ dialog button{border-color:#7a6f6b}
 .foot{border-top:1px solid var(--line);padding-block:24px 48px;font-size:16px;color:var(--mut)}
 </style>
 <section class="do"><div class="w g">
-<div><h2>Slik ville jeg utført B</h2>
-<ol>
-<li><b>La kabelen treffe en dørskjøt.</b> Lag garderoben med et partall dører. Da vokser linjen ut av skjøten midt i fronten. Fire smale dører krever også minst plass foran inngangsdøren.</li>
-<li><b>Bor hullet i frisen, helt oppe ved taket</b>, og nøyaktig 66,5 cm fra veggen. Taklisten føres rundt og over garderobefronten i samme høyde.</li>
-<li><b>Rund, matt hvit kabel, helst 6 til 7 mm.</b> Strekk den etter laser. Skjevheter på noen få millimeter synes, fordi blikket følger linjen på langs.</li>
-<li><b>Lim eller små klips i jevn takt</b>, likt fordelt mellom lampene. Klipsene synes ofte mer enn kabelen.</li>
-<li><b>Avklar takkoppene før bestilling.</b> Kabelen må inn fra siden, og hos lampe 1 også ut på motsatt side, uten at koppen blir stående skjevt.</li>
-<li><b>Koblingspunktet må være tilgjengelig</b>, for eksempel fra overskapet, og ikke bygges inne bak garderoben. Ta traseen og kabeltypen med elektrikeren før garderoben tegnes ferdig.</li>
-</ol></div>
-<div><h2>Er det en bedre tredje løsning?</h2>
-<p>Nei, ikke med synlig kabel. Jeg har vurdert disse:</p>
+<div><h2>Avklares for begge</h2>
 <ul>
-<li><b>Ett strekk til lampe 1, så midtaksen til lampe 2.</b> Mindre kabel og uavhengig av garderoben, men L-formen ser tilfeldig ut. Dette er reserveløsningen hvis veien via garderoben ikke lar seg gjøre.</li>
-<li><b>A med strekk fra begge langvegger.</b> Symmetrisk, men krysser den buede himlingen fire steder og deler opp taket.</li>
-<li><b>Hvit kabelkanal.</b> Rette kanter gir bredere flate og tydeligere skyggelinje enn en tynn, rund kabel.</li>
-</ul>
-<h3 style="margin-top:28px">Når ville jeg valgt A?</h3>
-<p>Hvis garderoben ikke blir bygget helt til taket, eller blir bygget mye senere. Uten den har B ikke noe naturlig sted å starte.</p></div>
+<li>Om takkoppene kan ta imot kabel fra siden.</li>
+<li>Kabeltype, tykkelse og festemåte. Modellen viser rund Ø8 mm kabel med små klips.</li>
+<li>Hvor koblingspunktet skal ligge, og at det forblir tilgjengelig.</li>
+</ul></div>
+<div><h2>Avklares for hvert alternativ</h2>
+<ul>
+<li><b>A:</b> hvordan kabelen skal festes og bøyes over den buede himlingen.</li>
+<li><b>B:</b> veien gjennom garderoben, og hullet 66,5 cm fra veggen øverst i fronten.</li>
+<li><b>B:</b> hos lampe 1 må kabelen også ut på motsatt side av takkoppen.</li>
+</ul></div>
 </div></section>
 <section class="foot"><div class="w two">
-<p><b>Fra målene dine og bildet:</b> rommål, åpninger, lampeplassering og høyde. Kameraet er regnet ut fra bildet, og derfra er taklisten (ca. 249 til 254 cm over gulvet), buen i himlingen (ca. 19 cm), døromrammingene og strømuttaket (ca. 204 cm fra nordveggen) målt. Regn med noen centimeters avvik. Flismønsteret er hentet fra gulvet i bildet.</p>
+<p><b>Fra oppmåling og fotografi:</b> rommål, åpninger, lampeplassering og høyde. Kameraet er regnet ut fra bildet, og derfra er taklisten (ca. 249 til 254 cm over gulvet), buen i himlingen (ca. 19 cm), døromrammingene og strømuttaket (ca. 204 cm fra nordveggen) målt. Regn med noen centimeters avvik. Flismønsteret er hentet fra gulvet i bildet.</p>
 <p><b>Antatt:</b> Ø8 mm kabel, takkopp på Ø13 cm, utforming av garderoben, taklist også på sørveggen og forenklede naborom uten møbler. Lampeprofilen er tegnet etter produktbilde og oppgitte mål, 25 cm bred og 32,8 cm høy. Bildene viser kveldslys med lampene på, ikke dagslys, og et helt jevnt tak. Kontrasttallene er målt i renderingene og gjelder bare der. Vidvinkelen strekker lampene mot bildekanten, slik mobilkameraet også gjør.</p>
 </div></section>
 
@@ -153,16 +147,17 @@ dialog button{border-color:#7a6f6b}
 {
 const $=i=>document.getElementById(i);
 const C=[
-["Ro og symmetri","To streker fra bare den ene siden. I en ellers symmetrisk gang ser de ut som noe som mangler et motstykke.","Én linje på aksen som binder garderobe og lamper sammen. Den leses som en del av komposisjonen.","B"],
-["Rommets proporsjoner","Deler taket på tvers og bremser lengden litt. Det kan gjøre gangen bredere, men strekene når bare til midten.","Forsterker lengderetningen. Det er den reelle ulempen med B, men 340 cm er for kort til at gangen blir en tunnel.","Uavgjort"],
-["Buet himling og taklist","Krysser buen to ganger. Kabelen må bøyes etter kurven, og hvert strekk blir ca. 77 cm, ikke 66,5. Her synes den best.","Lar buen være urørt over dørene og langs hele rommet. Buen er det fineste ved taket, og dette veier tyngst for meg.","B"],
-["Inn gjennom den røde døren","Første strekk går rett over hodet ditt og buer seg ned mot døren. Det andre ses på tvers lenger inne. Begge er 20 til 25 % mørkere enn taket.","Lengre linje, tydeligst mellom garderoben og lampe 1 (ca. 20 %). Videre innover følger den gangretningen og er svakere (ca. 10 %).","B, knapt"],
-["Fra bildets ståsted","Begge strekene ligger på tvers av blikket, bare til venstre for lampene. Den nære streken er rundt 30 % mørkere enn taket.","Linjen forkortes av perspektivet og havner delvis bak lampene. Det som er igjen, skiller seg bare ca. 3 % fra taket og er nesten usynlig.","B"],
-["1927 og VL45","Minner om en ettermontert løsning, slik man ofte ser i gamle gårder.","Akser og symmetri hører hjemme i 1920-tallets klassisisme. Lampen er selv helt symmetrisk om stangen, og kabelen fortsetter gjennom den samme midten.","B"],
-["Skygger","Hvert strekk peker mot sin egen lampe og får nesten ingen sideskygge. Den andre lampen gir en skygge på ca. 4 cm, men bare rundt 1 % av lyset der.","Kabelen peker mot begge lampene og blir jevnt belyst på begge sider. Dagslys fra siderommene treffer derimot på tvers og kan gjøre den tydeligere på dagtid.","B om kvelden"]];
-$('crit').innerHTML='<p class="h"></p><p class="h">Alternativ A</p><p class="h">Alternativ B</p>'+C.map(c=>`<h3>${c[0]}<span class="win">${c[3]==="Uavgjort"?c[3]:"Fordel "+c[3]}</span></h3><p><i>A: </i>${c[1]}</p><p><i>B: </i>${c[2]}</p>`).join('');
-$('nums').innerHTML=[["2 × 77 cm","kabel over himling og tak i A. I B er det ca. 236 cm, utenom takkoppene"],["3 mot 30 %","kontrast mellom kabel og tak i B og A, sett fra bildets ståsted i kveldslys"],["15 cm","ledning mellom tak og messingstang når underkanten er 225 cm"],["ca. 20 cm","klaring mellom dørblad og lampe 1"]].map(n=>`<div><b>${n[0]}</b><span>${n[1]}</span></div>`).join('');
-const P=[["foto","Samme ståsted som bildet ditt"],["dor","Et skritt innenfor den røde døren, blikket opp og nedover gangen"]];
+["Vei til lampene","Langs taklisten på dørveggen, med ett strekk på tvers ut til hver lampe.","Langs taklisten til garderoben, ut midt over fronten og videre i rett linje til begge lampene."],
+["Synlig kabel","Ca. 77 cm per strekk over himling og tak, til sammen ca. 154 cm. I tillegg ca. 170 cm langs taklisten.","Ca. 236 cm i taket, utenom takkoppene. I tillegg ca. 144 cm langs taklisten."],
+["Plassering i rommet","Kommer inn fra den ene langveggen og ligger på tvers av gangen.","Følger midtaksen og ligger på langs av gangen."],
+["Buet himling","Krysser buen to steder og følger kurven.","Krysser ikke buen."],
+["Avhengighet av garderoben","Ingen.","Kabelen går via garderoben, som må gå helt til taket."],
+["Sett fra fotografiets ståsted","To strekk til venstre for lampene. Det nærmeste er rundt 30 % mørkere enn taket.","Linjen forkortes av perspektivet og er delvis skjult av lampene. Skiller seg ca. 3 % fra taket."],
+["Sett fra inngangsdøren","Første strekk går over hodet, det andre lenger inne. Begge er 20 til 25 % mørkere enn taket.","Linjen går over hodet og videre innover gangen. Ca. 20 % mørkere enn taket nær garderoben, ca. 10 % mellom lampene."],
+["Lys fra lampene","Hvert strekk peker mot sin egen lampe. Den andre lampen treffer på tvers og gir rundt 1 % av lyset der.","Kabelen peker mot begge lampene og blir jevnt belyst på begge sider. Dagslys fra siderommene er ikke vist, men vil treffe den på tvers."]];
+$('crit').innerHTML='<p class="h"></p><p class="h">Alternativ A</p><p class="h">Alternativ B</p>'+C.map(c=>`<h3>${c[0]}</h3><p><i>A: </i>${c[1]}</p><p><i>B: </i>${c[2]}</p>`).join('');
+$('nums').innerHTML=[["85, 170, 85 cm","fra garderobefront til lampe 1, mellom lampene og fra lampe 2 til veggen"],["225 cm","fra gulv til underkant av lampene"],["15 cm","ledning mellom tak og messingstang"],["ca. 20 cm","klaring mellom dørblad og lampe 1"]].map(n=>`<div><b>${n[0]}</b><span>${n[1]}</span></div>`).join('');
+const P=[["foto","Samme ståsted som fotografiet"],["dor","Et skritt innenfor den røde døren, blikket opp og nedover gangen"]];
 $('pairs').innerHTML=P.map(p=>`<div class="pair"><h3>${p[1]}</h3><div>${['A','B'].map(a=>`<figure><button data-p="${p[0]}" data-v="${a}" aria-label="Vis alternativ ${a} stort"><img src="r_${p[0]}_${a}.jpg" width="1200" height="1600" loading="lazy" alt="${p[1]}, alternativ ${a}"></button><figcaption>Alternativ ${a}</figcaption></figure>`).join('')}</div></div>`).join('');
 let cur='foto';const big=(p,v)=>{cur=p;$('dimg').src=`r_${p}_${v}.jpg`;$('dimg').alt='Alternativ '+v;$('da').setAttribute('aria-pressed',v=='A');$('db').setAttribute('aria-pressed',v=='B')};
 $('pairs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){big(b.dataset.p,b.dataset.v);$('dlg').showModal()}});
